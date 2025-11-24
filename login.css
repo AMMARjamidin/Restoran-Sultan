@@ -1,0 +1,150 @@
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Latar belakang halaman */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #93c5fd 0, #3b82f6 35%, #1e293b 100%);
+  padding: 16px;
+}
+
+/* Form login */
+form {
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.7s ease-in-out;
+  position: relative;
+}
+
+/* Judul */
+form h2 {
+  margin-bottom: 25px;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Tabs role user/admin */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 2px solid #3b82f6;
+  color: #3b82f6;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.tab-btn.active {
+  background: #3b82f6;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Input */
+form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+form input:focus {
+  border-color: #3a8ef6;
+  outline: none;
+}
+
+/* Tombol login */
+form button {
+  width: 100%;
+  background: #3a8ef6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button:hover {
+  background: #2f73cc;
+}
+
+/* Link daftar */
+form a {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #3a8ef6;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+form a:hover {
+  color: #2f73cc;
+  text-decoration: underline;
+}
+
+/* Alert error */
+.alert-error {
+  width: 100%;
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #fecaca;
+  font-size: 13px;
+}
+
+/* Animasi muncul */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 480px) {
+  form {
+    padding: 28px 22px;
+  }
+
+  form h2 {
+    font-size: 20px;
+  }
+}

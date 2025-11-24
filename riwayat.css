@@ -1,0 +1,447 @@
+/* === Global Style === */
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: radial-gradient(circle at top, #0f766e 0%, #022c22 45%, #01120f 100%);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* === Elements migrated from index.php inline styles === */
+.card-img-wrapper { 
+    width: 100%; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    background:#f8f8f8; 
+    position:relative; 
+    /* pastikan semua gambar memiliki proporsi sama */
+    aspect-ratio: 4 / 3;
+    max-height: 210px;
+}
+.card-img-wrapper img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+    transition: transform 0.3s ease; 
+}
+.card:hover .card-img-wrapper img { transform: scale(1.05); }
+.kategori-badge { position:absolute; top:8px; right:8px; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.kategori-makanan { background:#fef3c7; color:#92400e; }
+.kategori-minuman { background:#dbeafe; color:#1e40af; }
+.kategori-dessert { background:#fce7f3; color:#9f1239; }
+
+/* Search bar */
+.search-bar { display:flex; gap:6px; align-items:center; width:100%; max-width: 420px; margin: 8px auto 16px; }
+.search-bar input[type="text"] { flex:1; padding:6px 10px; height:36px; font-size:14px; border:1px solid #ddd; border-radius:6px; }
+.search-bar button { padding:6px 12px; height:36px; font-size:14px; border:none; border-radius:6px; background:#2b6cb0; color:#fff; cursor:pointer; }
+.search-bar a.clear-btn { display:inline-block; padding:6px 10px; height:36px; line-height:24px; font-size:14px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#333; background:#fff; }
+
+/* Cart badge */
+.navbar a.cart-link { position:relative; }
+.cart-badge { position:absolute; top:-8px; right:-8px; background:#dc2626; color:#fff; border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.cart-link:hover .cart-badge { background:#b91c1c; }
+
+/* Toast notification */
+.toast { position:fixed; top:20px; right:20px; background:#fff; padding:16px 24px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.15); display:flex; align-items:center; gap:12px; z-index:9999; animation: slideIn 0.3s ease-out; min-width:300px; border-left:4px solid #10b981; }
+.toast.hide { animation: slideOut 0.3s ease-in forwards; }
+@keyframes slideIn { from { transform:translateX(400px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+@keyframes slideOut { from { transform:translateX(0); opacity:1; } to { transform:translateX(400px); opacity:0; } }
+.toast-icon { font-size:24px; }
+.toast-message { flex:1; color:#1f2937; font-weight:500; }
+.toast-close { background:none; border:none; font-size:20px; cursor:pointer; color:#6b7280; padding:0; width:24px; height:24px; }
+.toast-close:hover { color:#374151; }
+
+/* === Dine-in User Pages Additional Styles (Index, etc.) === */
+header {
+    background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+    color: #fff;
+    padding: 16px 20px;
+    margin: 0;
+    font-weight: 700;
+    text-align: center;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.navbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    background: #ecfdf5;
+    padding: 10px 16px;
+    border-bottom: 1px solid #a7f3d0;
+}
+.navbar a {
+    text-decoration: none;
+    color: #065f46;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+}
+.navbar a.active {
+    background: #10b981;
+    color: #fff;
+}
+
+.menu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+.card-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Sedikit merapikan teks di dalam kartu */
+.card-body h3 {
+    font-size: 15px;
+    margin: 4px 0 6px;
+}
+
+.card-body > a[href^="detail_menu.php"],
+.card-body > a[href^="detail_menu.php"]:visited {
+    margin-top: auto;
+}
+
+/* Filter & Urutkan (details di index.php) */
+details {
+    border-radius: 999px;
+}
+
+details summary {
+    list-style: none;
+    background: #e5f9f2;
+    border-radius: 999px;
+    border: 1px solid #a7f3d0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 220px;
+    margin: 0 auto;
+    color: #065f46;
+    font-weight: 600;
+}
+
+details[open] summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.qty-control { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    margin-top: 6px; 
+}
+.btn-qty {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 2px solid #10b981; background: #fff; color:#10b981; font-weight:700; cursor:pointer;
+    transition: all 0.2s ease;
+}
+.btn-qty:hover { background:#10b981; color:#fff; }
+.qty-control input { width: 70px; height: 36px; border:1px solid #d1d5db; border-radius:8px; text-align:center; font-weight:600; }
+
+.btn-PESAN {
+    width: 100%;
+    padding: 12px 16px;
+    background: #10b981;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    margin-top: 16px;
+}
+.btn-PESAN:hover { background:#059669; box-shadow:0 6px 16px rgba(16,185,129,0.4); transform: translateY(-1px); }
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.kategori-tabs {
+    display: inline-flex;
+    gap: 8px;
+    padding: 6px;
+    background: #ecfdf5;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    justify-content: center;
+}
+
+.kategori-tab {
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #047857;
+    border: 1px solid #6ee7b7;
+    background: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.kategori-tab.active {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #10b981;
+}
+
+.kategori-tab:hover:not(.active) {
+    background:#ecfdf5;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* === Judul Halaman === */
+h2 {
+    text-align: center;
+    color: #059669;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 10px 0 24px;
+    letter-spacing: 0.5px;
+}
+
+/* === Tabel Utama === */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: center;
+}
+
+th {
+    background-color: #059669;
+    color: #fff;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    background-color: #f0fdf4;
+    border-bottom: 1px solid #a7f3d0;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background-color: #dcfce7;
+    transition: 0.3s;
+}
+
+/* === Tombol Detail === */
+.btn-detail {
+    background-color: #3b82f6;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.btn-detail:hover {
+    background-color: #2563eb;
+    transform: scale(1.05);
+}
+
+/* === Tombol Batal === */
+.btn-cancel {
+    background-color: #ef4444;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+}
+
+.btn-cancel:hover {
+    background-color: #dc2626;
+    transform: scale(1.05);
+}
+
+/* === Tombol Upload Bukti === */
+.btn-upload {
+    background-color: #f59e0b;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+}
+
+.btn-upload:hover {
+    background-color: #d97706;
+    transform: scale(1.05);
+}
+
+/* === Tombol Re-order === */
+.btn-reorder {
+    background-color: #10b981;
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    margin-left: 5px;
+}
+
+.btn-reorder:hover {
+    background-color: #059669;
+    transform: scale(1.05);
+}
+
+/* === Baris Detail Pesanan === */
+.detail-row {
+    display: none;
+}
+
+.detail-row.show {
+    display: table-row;
+}
+
+.detail-content {
+    background-color: #f0fdf4;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.detail-table th {
+    background-color: #059669;
+    color: white;
+    padding: 8px;
+    font-size: 13px;
+}
+
+.detail-table td {
+    padding: 8px;
+    border-bottom: 1px solid #a7f3d0;
+    background-color: #fff;
+    font-size: 14px;
+}
+
+/* === Status Badge === */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-Baru {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-Diproses {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.status-Siap {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-Selesai {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+/* === Tombol Kembali === */
+a[href="index.php"] {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #059669;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+a[href="index.php"]:hover {
+    background-color: #047857;
+    transform: translateY(-2px);
+}
+
+/* === Responsif (Mobile Friendly) === */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    table, .detail-table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    .btn-detail {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+
+    a[href="index.php"] {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+    }
+}
